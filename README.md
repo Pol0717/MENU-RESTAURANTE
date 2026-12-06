@@ -1,4 +1,5 @@
-# MENU-RESTAURANTE
+#MENU RESTAURANTE
+
 menu = [
     ["Hamburguesa", "Comida rapida", 18000],
     ["Pizza", "Comida rapida", 25000],
@@ -14,14 +15,16 @@ umbral = 15000
 descuento = 0.15
 
 
-def calcular_precio(producto):
+def calcular_precio(producto, cantidad):
     categoria = producto[1]
     precio_base = producto[2]
 
-    if categoria == categoria_objetivo and precio_base > umbral:
-        precio_final = precio_base - (precio_base * descuento)
+    subtotal = precio_base * cantidad
+
+    if categoria == categoria_objetivo and subtotal > umbral:
+        precio_final = subtotal - (subtotal * descuento)
     else:
-        precio_final = precio_base
+        precio_final = subtotal
 
     return precio_final
 
@@ -29,7 +32,7 @@ def calcular_precio(producto):
 print("====== MENU DEL RESTAURANTE ======")
 
 for i in range(len(menu)):
-    print(i + 1, "-", menu[i][0], 
+    print(i + 1, "-", menu[i][0],
           "| Categoria:", menu[i][1],
           "| Precio: $", menu[i][2])
 
@@ -52,21 +55,25 @@ while continuar == "si":
         if cantidad > 0:
 
             precio_base = producto[2]
-            precio_final = calcular_precio(producto)
 
-            subtotal = precio_final * cantidad
-            total_compra = total_compra + subtotal
+            subtotal = precio_base * cantidad
 
-            print("\nProducto:", producto[0])
+            precio_final = calcular_precio(producto, cantidad)
+
+            total_compra = total_compra + precio_final
+
+            print("\n====== DETALLE DE COMPRA ======")
+            print("Producto:", producto[0])
             print("Cantidad:", cantidad)
             print("Precio base: $", precio_base)
-            print("Precio con descuento: $", int(precio_final))
-            print("Subtotal: $", int(subtotal))
+            print("Subtotal: $", subtotal)
 
-            if precio_final < precio_base:
+            if precio_final < subtotal:
                 print("Descuento aplicado: 15%")
             else:
                 print("Descuento aplicado: No")
+
+            print("Total del producto: $", int(precio_final))
 
         else:
             print("La cantidad debe ser mayor a cero")
